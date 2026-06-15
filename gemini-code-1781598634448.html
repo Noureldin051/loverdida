@@ -1,0 +1,189 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>مفاجأه بسيطه لعيوني والله ✨</title>
+    <style>
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #ffe5ec 0%, #ffc2d1 100%);
+            height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            overflow: hidden;
+            text-align: center;
+            position: relative;
+        }
+
+        /* واجهة الدخول لتفعيل الموسيقى */
+        #welcome-screen {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: #ffb3c6;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            z-index: 10;
+            transition: opacity 1s ease;
+        }
+
+        #welcome-screen h1 {
+            color: #fff;
+            font-size: 2.5rem;
+            margin-bottom: 20px;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.1);
+        }
+
+        .start-btn {
+            padding: 15px 40px;
+            font-size: 1.5rem;
+            background-color: #fb6f92;
+            color: white;
+            border: none;
+            border-radius: 50px;
+            cursor: pointer;
+            box-shadow: 0 4px 15px rgba(251, 111, 146, 0.4);
+            transition: transform 0.2s, background-color 0.2s;
+        }
+
+        .start-btn:hover {
+            transform: scale(1.05);
+            background-color: #ff5c8a;
+        }
+
+        /* المحتوى الرئيسي للموقع */
+        .card {
+            background: rgba(255, 255, 255, 0.85);
+            padding: 40px 30px;
+            border-radius: 20px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+            backdrop-filter: blur(10px);
+            max-width: 500px;
+            width: 90%;
+            border: 2px solid #ffe5ec;
+            transform: translateY(50px);
+            opacity: 0;
+            transition: all 1.5s ease-out;
+            z-index: 2;
+        }
+
+        .card.show {
+            transform: translateY(0);
+            opacity: 1;
+        }
+
+        .card h2 {
+            color: #ff477e;
+            font-size: 2.2rem;
+            margin-bottom: 20px;
+        }
+
+        .card p {
+            color: #4a4a4a;
+            font-size: 1.3rem;
+            line-height: 1.8;
+            margin-bottom: 25px;
+        }
+
+        .heart-icon {
+            font-size: 4rem;
+            color: #ff477e;
+            animation: beat 1s infinite alternate;
+        }
+
+        @keyframes beat {
+            to { transform: scale(1.15); }
+        }
+
+        /* تأثير القلوب المتساقطة */
+        .heart-falling {
+            position: absolute;
+            color: #ff7096;
+            font-size: 20px;
+            pointer-events: none;
+            animation: fall linear forwards;
+            z-index: 1;
+        }
+
+        @keyframes fall {
+            to {
+                transform: translateY(105vh) rotate(360deg);
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- الشاشة الأولى لتشغيل الأغنية -->
+    <div id="welcome-screen">
+        <h1>دوسي يعيوني و خشي اقري و اسمعيً 💕</h1>
+        <button class="start-btn" onclick="startSurprise()">اضغطي هنا يا عيوني</button>
+    </div>
+
+    <!-- بطاقة الرسالة السعيدة -->
+    <div class="card" id="main-card">
+        <div class="heart-icon">❤️</div>
+        <h2>مرحباً يا كل دنيتي وملاكي الصغير ✨</h2>
+        <p>
+            عايز اقولك يديدا اني حبيتك اوي معرفش ازاي انتي دخلتي قلبي و عملتي كل دا فيا انا بجد كنت قفلت باب الحب بس انتي غيرتي كل حاجه والله انا بموت فيكي اوي بجد والله يعيوني و عايز اقولك اوعي حد يكسرك يبت انا جوزك و محدش يقدر يعملك حاجه يبت و بحبك اويً! 💖
+        </p>
+    </div>
+
+    <!-- إضافة الأغنية هنا -->
+    <!-- يمكنك استبدال الرابط أدناه بأي رابط مباشر لأغنيتكم المفضلة بصيغة mp3 -->
+    <audio id="bg-music" loop>
+        <source src="https://l.top4top.io/m_3818naaxh1.mp3" type="audio/mpeg">
+        متصفحك لا يدعم تشغيل الصوت.
+    </audio>
+
+    <script>
+        function startSurprise() {
+            // إخفاء شاشة البداية
+            const welcomeScreen = document.getElementById('welcome-screen');
+            welcomeScreen.style.opacity = '0';
+            setTimeout(() => welcomeScreen.style.display = 'none', 1000);
+
+            // تشغيل الموسيقى
+            const music = document.getElementById('bg-music');
+            music.play().catch(error => console.log("تحتاج المتصفحات إذن تشغيل أولاً:", error));
+
+            // إظهار بطاقة الرسالة
+            setTimeout(() => {
+                document.getElementById('main-card').classList.add('show');
+            }, 500);
+
+            // بدء إسقاط القلوب
+            setInterval(createHeart, 300);
+        }
+
+        // دالة لصنع القلوب المتساقطة بالخلفية
+        function createHeart() {
+            const heart = document.createElement('div');
+            heart.classList.add('heart-falling');
+            heart.innerHTML = '❤️';
+            heart.style.left = Math.random() * 100 + 'vw';
+            heart.style.animationDuration = Math.random() * 3 + 2 + 's';
+            heart.style.opacity = Math.random();
+            heart.style.fontSize = Math.random() * 20 + 15 + 'px';
+            
+            document.body.appendChild(heart);
+
+            setTimeout(() => {
+                heart.remove();
+            }, 5000);
+        }
+    </script>
+</body>
+</html>
